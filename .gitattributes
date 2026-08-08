@@ -1,0 +1,34 @@
+# =============================================================
+# ShouldIApply — line ending normalisation
+#
+# Keeps the repository on LF regardless of the developer's OS,
+# so diffs stay clean when working from Windows.
+# =============================================================
+
+# Detect text files automatically, store them with LF.
+* text=auto eol=lf
+
+# Source and configuration: always LF.
+*.py    text eol=lf
+*.pyi   text eol=lf
+*.md    text eol=lf
+*.yaml  text eol=lf
+*.yml   text eol=lf
+*.toml  text eol=lf
+*.json  text eol=lf
+*.cfg   text eol=lf
+*.txt   text eol=lf
+
+# Windows scripts must keep CRLF or they will not run.
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+*.ps1   text eol=crlf
+
+# Binary: never touch.
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.pdf   binary
+*.db    binary
+*.sqlite3 binary
+*.ico   binary

@@ -1,0 +1,76 @@
+# =============================================================
+# ShouldIApply
+#
+# WARNING: this project handles personal data — full CV, work
+# history, salary expectations, submitted applications and
+# rejections. Nothing listed under "Personal data" may ever
+# reach the repository. Git does not forget.
+#
+# See BITACORA.md: N-001, D-003, D-007.
+# =============================================================
+
+# --- Personal data: never commit -----------------------------
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite3-journal
+*.db-wal
+*.db-shm
+
+# Safe drop zone for real CVs, real job postings and any file
+# used while testing. Nothing inside is ever tracked.
+local/
+scratch/
+private/
+
+# User rule layer (D-003). Lives in the data directory, but
+# ignored here as a second line of defence.
+rules/user/
+
+# Credentials
+.env
+.env.*
+!.env.example
+
+# --- Python --------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# --- Virtual environments ------------------------------------
+.venv/
+venv/
+env/
+ENV/
+
+# --- Packaging and build -------------------------------------
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+# Note: PyInstaller .spec files ARE tracked once customised.
+
+# --- Testing and static analysis -----------------------------
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# --- Editors and IDEs ----------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- Operating system ----------------------------------------
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.DS_Store
