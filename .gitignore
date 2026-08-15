@@ -23,6 +23,8 @@ local/
 scratch/
 private/
 
+# NOTE: docs/ (bitacora and research) IS tracked. See D-022.
+
 # User rule layer (D-003). Lives in the data directory, but
 # ignored here as a second line of defence.
 rules/user/
@@ -63,7 +65,10 @@ htmlcov/
 .nox/
 
 # --- Editors and IDEs ----------------------------------------
-.vscode/
+# VS Code: share linter/test configuration, ignore personal state.
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
 .idea/
 *.swp
 *.swo

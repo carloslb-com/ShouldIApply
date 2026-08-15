@@ -1,0 +1,126 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# =============================================================
+# Project metadata
+# =============================================================
+[project]
+name = "shouldiapply"
+version = "0.0.1"
+description = "Local self-assessment tool: compare your own profile against a job posting."
+readme = "README.md"
+license = "AGPL-3.0-or-later"
+requires-python = ">=3.11"
+authors = [{ name = "Carlos" }]
+keywords = ["job-search", "self-assessment", "cv", "career", "employability"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Natural Language :: Spanish",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Office/Business",
+    "Typing :: Typed",
+]
+
+# Phase F0 only needs data modelling and rule loading.
+# CLI dependencies (typer, rich) arrive with F1.
+dependencies = [
+    "pydantic>=2.13",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.0",
+    "mypy>=2.0",
+    "ruff>=0.16",
+    "types-PyYAML",
+]
+
+# Console commands are declared in D-016 but stay commented out
+# until shouldiapply/cli.py exists, or the entry points break.
+# [project.scripts]
+# shouldiapply = "shouldiapply.cli:main"
+# sia = "shouldiapply.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/shouldiapply"]
+
+# =============================================================
+# Ruff — linting and formatting
+#
+# The rule sets below are not arbitrary: they enforce the
+# project's own conventions automatically.
+#   N   -> PEP 8 naming            (Working rule 11.C)
+#   D   -> docstrings required     (Working rule 11.B)
+#   ANN -> type annotations        (D-014)
+# =============================================================
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # import sorting
+    "N",    # PEP 8 naming
+    "D",    # docstring conventions
+    "ANN",  # type annotations
+    "UP",   # pyupgrade
+    "B",    # bugbear
+    "A",    # builtin shadowing
+    "C4",   # comprehensions
+    "SIM",  # simplifications
+    "PTH",  # prefer pathlib
+    "RUF",  # ruff-specific
+]
+ignore = [
+    "D203",  # conflicts with D211
+    "D213",  # conflicts with D212
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D103", "ANN201"]  # test functions need no docstring or return type
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"  # D-015
+
+[tool.ruff.format]
+quote-style = "double"
+
+# =============================================================
+# Mypy — strict mode (D-014)
+# =============================================================
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unreachable = true
+warn_return_any = true
+disallow_untyped_defs = true
+disallow_any_generics = true
+no_implicit_reexport = true
+show_error_codes = true
+pretty = true
+files = ["src", "tests"]
+
+[[tool.mypy.overrides]]
+module = "tests.*"
+disallow_untyped_defs = false
+
+# =============================================================
+# Pytest
+# =============================================================
+[tool.pytest.ini_options]
+minversion = "9.0"
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra --strict-markers --strict-config"
